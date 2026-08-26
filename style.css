@@ -1,0 +1,319 @@
+:root {
+  --bg-color: #121212;        /* 고급스러운 다크 배경 */
+  --card-bg: #1e1e1e;         /* 카드 배경 */
+  --text-main: #f3f4f6;       /* 선명한 메인 텍스트 */
+  --text-sub: #9ca3af;        /* 보조 텍스트 */
+  --border-color: #2e2e2e;
+  --accent-color: #6366f1;    /* 차분한 인디고 블루 포인트 */
+  --accent-hover: #4f46e5;
+  --tag-bg: #2d2b55;          /* 태그 배경색 */
+  --tag-color: #a5b4fc;       /* 태그 글자색 */
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+/* 헤더 디테일 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background-color: #18181b;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.church-badge {
+  background-color: #312e81;
+  color: #c7d2fe;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.header h1 {
+  font-size: 1.15rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.header-btns {
+  display: flex;
+  gap: 8px;
+}
+
+/* 컨테이너 */
+.container {
+  max-width: 1000px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* 툴바 (검색/정렬) */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.toolbar input, .toolbar select {
+  padding: 10px 14px;
+  background-color: #27272a;
+  color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.toolbar input {
+  flex-grow: 1;
+}
+
+.toolbar input:focus, .toolbar select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+/* 카테고리 필터 버튼 */
+.filter-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  background-color: #27272a;
+  color: var(--text-sub);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.filter-btn.active {
+  background-color: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+  font-weight: 600;
+}
+
+/* 카드 그리드 및 카드 디자인 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #4b5563;
+}
+
+.card-thumb {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.card-tag {
+  display: inline-block;
+  background-color: var(--tag-bg);
+  color: var(--tag-color);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.card-title {
+  margin: 4px 0 12px 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #27272a;
+}
+
+.like-btn {
+  background: #27272a;
+  border: 1px solid #3f3f46;
+  color: #e4e4e7;
+  padding: 6px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.2s;
+}
+
+.like-btn:hover {
+  background-color: #3f3f46;
+}
+
+.write-btn {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.write-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+#themeToggleBtn {
+  background: #27272a;
+  border: 1px solid var(--border-color);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* 모달 레이아웃 */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  background: #18181b;
+  padding: 24px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 480px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.modal h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.25rem;
+}
+
+.modal-sub {
+  color: var(--text-sub);
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.modal input, .modal select, .modal textarea {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: #27272a;
+  color: white;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.modal textarea {
+  height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.modal-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.cancel-btn {
+  background: #27272a;
+  color: white;
+  border: 1px solid var(--border-color);
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.detail-modal img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.detail-content {
+  white-space: pre-line;
+  line-height: 1.6;
+  color: #d1d5db;
+  font-size: 14px;
+  background-color: #27272a;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.date {
+  font-size: 12px;
+  color: var(--text-sub);
+  margin-top: 4px;
+}

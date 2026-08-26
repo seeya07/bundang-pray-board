@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>분당우리교회 4청년부 기도제목</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <header class="header">
+        <div class="header-title">
+            <span class="church-badge">분당우리교회</span>
+            <h1>🙏 4청년부 기도제목 나눔터</h1>
+        </div>
+        <div class="header-btns">
+            <button id="themeToggleBtn">☀️ 라이트모드</button>
+            <button id="openWriteModalBtn" class="write-btn">✍️ 기도제목 나누기</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 검색 및 정렬 -->
+        <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="이름, 순, 기도제목 검색..." onkeyup="handleSearch()">
+            <select id="sortSelect" onchange="handleSort()">
+                <option value="latest">최신순</option>
+                <option value="likes">아멘(동역)순</option>
+            </select>
+        </div>
+
+        <!-- 카테고리 필터 -->
+        <div class="filter-group">
+            <button class="filter-btn active" onclick="filterPosts('전체')">전체보기</button>
+            <button class="filter-btn" onclick="filterPosts('개인기도')">개인기도</button>
+            <button class="filter-btn" onclick="filterPosts('순기도')">순기도</button>
+            <button class="filter-btn" onclick="filterPosts('부서/교회')">부서/교회</button>
+            <button class="filter-btn" onclick="filterPosts('선교/중보')">선교/중보</button>
+        </div>
+
+        <!-- 카드 목록 -->
+        <div id="cardGrid" class="card-grid"></div>
+    </main>
+
+    <!-- 기도제목 작성 모달 -->
+    <div id="writeModal" class="modal-overlay">
+        <div class="modal">
+            <h2>🙏 기도제목 나누기</h2>
+            <p class="modal-sub">4청년부 공동체와 함께 나눌 기도의 제목을 적어주세요.</p>
+            <form id="writeForm">
+                <input type="text" id="postTitle" placeholder="제목 (예: 12순 김청년 기도제목)" required>
+                <select id="postCategory" required>
+                    <option value="개인기도">개인기도</option>
+                    <option value="순기도">순기도</option>
+                    <option value="부서/교회">부서/교회</option>
+                    <option value="선교/중보">선교/중보</option>
+                </select>
+                <input type="text" id="postImgUrl" placeholder="이미지 URL (선택사항)">
+                <textarea id="postContent" placeholder="1. 기도제목 내용...&#10;2. 함께 기도해 줄 부분..." required></textarea>
+                <div class="modal-btns">
+                    <button type="button" class="cancel-btn" onclick="closeModal('writeModal')">취소</button>
+                    <button type="submit" class="write-btn">등록하기</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 상세보기 모달 -->
+    <div id="detailModal" class="modal-overlay">
+        <div class="modal detail-modal">
+            <span id="detailCategory" class="card-tag"></span>
+            <h2 id="detailTitle"></h2>
+            <div id="detailDate" class="date"></div>
+            <img id="detailImg" src="" alt="기도제목 이미지" style="display:none;">
+            <div id="detailContent" class="detail-content"></div>
+            <div class="modal-btns" style="margin-top:20px;">
+                <button type="button" class="cancel-btn" onclick="closeModal('detailModal')" style="width:100%;">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
